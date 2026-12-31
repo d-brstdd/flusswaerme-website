@@ -1,0 +1,42 @@
+name: Messreihe aktualisieren
+
+on:
+  schedule:
+    - cron: "37 17 * * *"   # täglich 18:37 Uhr MEZ
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["werkzeuge/**", ".github/workflows/messreihe.yml"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: messreihe
+
+jobs:
+  abgleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet openpyxl==3.1.5
+      - name: Tabelle und Pegel abgleichen
+        run: python werkzeuge/messreihe.py
+        env:
+          MESSREIHE_ID: ${{ secrets.MESSREIHE_ID }}
+      - name: Änderungen veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Keine neuen Werte."; exit 0; fi
+          git config user.name "Flusswärme Hildesheim"
+          git config user.email "noreply@flusswaerme-hildesheim.de"
+          git commit -am "Messreihe aktualisiert"
+          git pull --rebase --quiet
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
