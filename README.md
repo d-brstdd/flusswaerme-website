@@ -28,7 +28,7 @@ Danach http://localhost:8080 öffnen.
 
 ## Messreihe
 
-`dokumente/Messreihe_Innerste.csv` wird jeden Abend gegen 18:37 Uhr (MEZ) automatisch mit der Messtabelle abgeglichen (`.github/workflows/messreihe.yml`). Anzahl und Zeitraum in `index.html` ändern sich mit. Die Datei nicht von Hand bearbeiten, Korrekturen gehören in die Tabelle.
+`dokumente/Messreihe_Innerste.csv` wird jeden Abend gegen 18:37 Uhr (MEZ) automatisch mit der Messtabelle abgeglichen (`.github/workflows/messreihe.yml`). Anzahl und Zeitraum in `index.html` ändern sich mit. Die aus der Reihe berechneten Werte in `index.html` und den PDFs (verfügbare Leistung, Anteile) ändern sich nicht von selbst, sie haben den Stand 31.12.2026. Die Datei nicht von Hand bearbeiten, Korrekturen gehören in die Tabelle.
 
 - **Einrichten:** Tabelle in Google Drive für alle mit dem Link zum Lesen freigeben. Den Link in GitHub unter Settings, Secrets and variables, Actions als Secret `MESSREIHE_ID` hinterlegen. Der Link gehört nicht in dieses Repository.
 - **Sofort abgleichen:** in GitHub unter Actions „Messreihe aktualisieren“ wählen, dann „Run workflow“.
@@ -41,7 +41,7 @@ Danach http://localhost:8080 öffnen.
 | Angabe | Quelle |
 |---|---|
 | 15 / 20 MW, rund 80 GWh/a, rund 4.000 Volllaststunden | eigene Projektunterlagen, grobe Schätzung |
-| 93–97 % verfügbare Leistung | berechnet aus der eigenen Messreihe vom 18.11. bis 26.12.2026: 20 MW, COP 3,5, Entnahme 1,6 m³/s, mindestens 2 °C und höchstens 1,5 K Abkühlung nach Durchmischung, Abfluss 2,3 bis 4,0 m³/s |
+| 94–98 % verfügbare Leistung | berechnet aus der eigenen Messreihe vom 18.11. bis 31.12.2026: 20 MW, COP 3,5, Entnahme 1,6 m³/s, mindestens 2 °C und höchstens 1,5 K Abkühlung nach Durchmischung, Abfluss 2,3 bis 4,0 m³/s |
 | 10,4 und knapp 70 GWh/a, 15 %, 1.600 Stunden, Zitat | Erläuterungsbericht Kommunale Wärmeplanung Hildesheim, Stand 10.06.2026, S. 63 |
 | Wasserstand Pegel Heinde in der Messreihe | NLWKN Pegelonline, www.pegelonline.nlwkn.niedersachsen.de |
 | mindestens 2 °C | Seidel, Ostermann, Clausen: Wärmegewinnung aus Flusswasser, Borderstep Institut 2025 |
